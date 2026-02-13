@@ -1,0 +1,61 @@
+Q1. Handling multiple API calls in React.
+Ans:- 
+    - Use Promise.all() when calls are independent.
+    - Axios + Interceptors
+    - use React Query (TanStack Query)
+        If your project has multiple API calls, React Query is the best solution.
+        Reasons are below:-
+            Caching
+            Auto refetch
+            Background refresh
+            Retry on failure
+            Handles loading/error cleanly
+            No messy useEffect
+    
+Q2. Show live data in React project
+Ans:- 
+    - You call an API every few seconds and update UI.
+    - WebSockets (true real-time)
+        Best when you control backend or API supports sockets.
+        How it works:
+            a. React connects to WebSocket
+            b. Server pushes score updates instantly
+    - Firebase / Supabase Realtime
+        If you don’t want to build your own socket backend.
+            - Firebase Firestore realtime listeners
+            - Supabase realtime channels
+        This is great for building your own “live match” app.
+
+Q3. what is synthetic events in react?
+Ans:- In React, Synthetic Events are React’s own wrapper around the browser’s native events.
+    So instead of getting a raw browser event like MouseEvent or KeyboardEvent, React gives you a SyntheticEvent.
+    - React created Synthetic Events to:
+        Make events work the same way across all browsers
+        Improve performance (React manages event handling internally)
+        Give a consistent API (e.preventDefault(), e.stopPropagation(), etc.)
+    - Synthetic Event = React’s cross-browser version of browser events.
+
+Q4. Best architecture for a react application?
+Ans:- 
+
+    - Feature-based structure
+    - Separation of server state and UI state
+    - React Query caching
+    - API layer with axios + interceptors
+    - Reusable shared components
+    - Route-based code splitting (lazy loading)
+
+    - Organize code by features, not by file type.
+        So instead of:
+            components/
+            pages/
+            services/
+            utils/
+
+        You do:
+            features/auth/
+            features/orders/
+            features/profile/
+        Because in real apps, things grow feature-wise.
+
+
